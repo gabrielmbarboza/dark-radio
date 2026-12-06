@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "mobile",
-    "slug": "mobile",
+    "name": "Dark Radio",
+    "slug": "dark-radio",
     "version": "1.0.0",
     "orientation": "portrait",
-    "scheme": "blackenedpulse",
+    "scheme": "darkradio",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "ios": {
       "supportsTablet": true
     },
@@ -17,13 +17,15 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.darkradio.app"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "expo-router",
+      "expo-audio",
       [
         "expo-splash-screen",
         {
@@ -33,7 +35,8 @@
             "backgroundColor": "#050505"
           }
         }
-      ]
+      ],
+      "expo-status-bar"
     ]
   }
 }

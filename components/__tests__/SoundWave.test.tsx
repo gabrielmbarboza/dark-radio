@@ -1,5 +1,5 @@
 import { render } from '@testing-library/react-native';
-import React from 'react';
+
 import { Animated } from 'react-native';
 
 import { SoundWave } from '../SoundWave';

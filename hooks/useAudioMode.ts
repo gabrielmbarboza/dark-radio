@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Audio, InterruptionModeAndroid, InterruptionModeIOS } from 'expo-av';
+import { setAudioModeAsync } from 'expo-audio';
 
 export function useAudioMode() {
   const [ready, setReady] = useState(false);
@@ -8,13 +8,11 @@ export function useAudioMode() {
     let cancelled = false;
 
     const configureAudio = async () => {
-      await Audio.setAudioModeAsync({
-        allowsRecordingIOS: false,
-        staysActiveInBackground: true,
-        interruptionModeAndroid: InterruptionModeAndroid.DuckOthers,
-        interruptionModeIOS: InterruptionModeIOS.DuckOthers,
-        playsInSilentModeIOS: true,
-        shouldDuckAndroid: true,
+      await setAudioModeAsync({
+        allowsRecording: false,
+        shouldPlayInBackground: true,
+        interruptionMode: 'duckOthers',
+        playsInSilentMode: true,
       });
 
       if (!cancelled) {

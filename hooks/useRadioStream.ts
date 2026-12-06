@@ -1,24 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
-import { Audio } from 'expo-av';
+import { AudioPlayer, createAudioPlayer } from 'expo-audio';
 
-const STREAM_URL = 'https://servidor32-4.brlogic.com:8130/live';
+const STREAM_URL = 'https://servidor32-3.brlogic.com:8130/live?source=website';
 
 export function useRadioStream() {
   const [playing, setPlaying] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const soundRef = useRef<Audio.Sound | null>(null);
+  const playerRef = useRef<AudioPlayer | null>(null);
 
   useEffect(() => {
     return () => {
-      soundRef.current?.unloadAsync();
+      playerRef.current?.remove();
     };
   }, []);
 
   const togglePlayback = async () => {
     if (playing) {
       try {
-        await soundRef.current?.pauseAsync();
+        playerRef.current?.pause();
         setPlaying(false);
       } catch (err) {
         setError('Não foi possível pausar a rádio.');
@@ -30,15 +30,10 @@ export function useRadioStream() {
     setError(null);
 
     try {
-      if (!soundRef.current) {
-        const { sound } = await Audio.Sound.createAsync(
-          { uri: STREAM_URL },
-          { shouldPlay: true, isLooping: true }
-        );
-        soundRef.current = sound;
-      } else {
-        await soundRef.current.playAsync();
+      if (!playerRef.current) {
+        playerRef.current = createAudioPlayer({ uri: STREAM_URL });
       }
+      playerRef.current.play();
 
       setPlaying(true);
     } catch (err) {

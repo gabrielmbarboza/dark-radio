@@ -1,29 +1,30 @@
-import React from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { GothicBackground } from '../../components/GothicBackground';
 import { SoundWave } from '../../components/SoundWave';
+import { useNowPlaying } from '../../hooks/useNowPlaying';
 import { useRadioStream } from '../../hooks/useRadioStream';
 
 export default function PlayerScreen() {
   const { playing, loading, error, togglePlayback } = useRadioStream();
+  const { track, history, cover } = useNowPlaying();
 
   return (
     <GothicBackground>
       <View style={styles.container}>
         <StatusBar style="light" />
         <View style={styles.phoneFrame}>
-          <View style={styles.statusBar}>
-            <Text style={styles.statusText}>09:41</Text>
-            <Text style={styles.statusText}>●●●</Text>
-          </View>
-
           <View style={styles.card}>
-            <View style={styles.ornament} />
+            <Image
+              source={cover ? { uri: cover } : require('../../assets/logo.jpg')}
+              accessibilityLabel={cover ? 'Album cover' : 'Dark Radio logo'}
+              style={styles.logo}
+              resizeMode="contain"
+            />
             <Text style={styles.eyebrow}>Heavy rock • live stream</Text>
-            <Text style={styles.title}>Blackened Pulse</Text>
-            <Text style={styles.subtitle}>A cathedral of distortion for midnight souls.</Text>
+            <Text style={styles.title}>Dark Radio</Text>
+            <Text style={styles.subtitle}>{track ?? 'A cathedral of distortion for midnight souls.'}</Text>
 
             <View style={styles.statusPill}>
               <View style={[styles.statusDot, playing && styles.liveDot]} />
@@ -34,9 +35,18 @@ export default function PlayerScreen() {
 
             <Pressable
               onPress={togglePlayback}
+              accessibilityRole="button"
+              accessibilityLabel={playing ? 'Pause' : 'Play'}
               style={[styles.playButton, playing && styles.playButtonActive]}
             >
-              <Text style={styles.playIcon}>{playing ? '❚❚' : '▶'}</Text>
+              {playing ? (
+                <View style={styles.pauseIcon}>
+                  <View style={styles.pauseBar} />
+                  <View style={styles.pauseBar} />
+                </View>
+              ) : (
+                <View style={styles.playTriangle} />
+              )}
             </Pressable>
 
             <View style={styles.soundWave}>
@@ -45,16 +55,16 @@ export default function PlayerScreen() {
 
             {error ? <Text style={styles.errorText}>{error}</Text> : null}
 
-            <View style={styles.infoGrid}>
-              <View style={styles.infoBox}>
-                <Text style={styles.infoLabel}>Genre</Text>
-                <Text style={styles.infoValue}>Heavy Rock</Text>
+            {history.length > 0 ? (
+              <View style={styles.history}>
+                <Text style={styles.infoLabel}>Recently played</Text>
+                {history.map((t, i) => (
+                  <Text key={`${i}-${t}`} style={styles.historyItem} numberOfLines={1}>
+                    {t}
+                  </Text>
+                ))}
               </View>
-              <View style={styles.infoBox}>
-                <Text style={styles.infoLabel}>Stream</Text>
-                <Text style={styles.infoValue}>24/7</Text>
-              </View>
-            </View>
+            ) : null}
           </View>
         </View>
       </View>
@@ -83,16 +93,6 @@ const styles = StyleSheet.create({
     shadowRadius: 24,
     elevation: 10,
   },
-  statusBar: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: 8,
-    paddingBottom: 12,
-  },
-  statusText: {
-    color: '#d9d9d9',
-    fontSize: 12,
-  },
   card: {
     padding: 24,
     borderRadius: 24,
@@ -101,14 +101,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.08)',
   },
-  ornament: {
-    width: 92,
-    height: 92,
-    borderRadius: 46,
-    borderWidth: 2,
-    borderColor: '#b43b5e',
+  logo: {
+    width: 140,
+    height: 140,
+    borderRadius: 12,
     marginBottom: 16,
-    backgroundColor: 'rgba(255,0,76,0.2)',
   },
   eyebrow: {
     color: '#b43b5e',
@@ -167,22 +164,17 @@ const styles = StyleSheet.create({
   playButtonActive: {
     backgroundColor: '#4d4d4d',
   },
-  playIcon: {
-    color: '#fff',
-    fontSize: 30,
-    fontWeight: '700',
-  },
-  infoGrid: {
-    flexDirection: 'row',
-    width: '100%',
-    gap: 12,
-  },
-  infoBox: {
-    flex: 1,
-    padding: 12,
-    borderRadius: 14,
-    backgroundColor: 'rgba(255,255,255,0.05)',
-    alignItems: 'center',
+  pauseIcon: { flexDirection: 'row', gap: 6 },
+  pauseBar: { width: 8, height: 28, borderRadius: 2, backgroundColor: '#fff' },
+  // CSS triangle; marginLeft optically centers it in the circle
+  playTriangle: {
+    marginLeft: 6,
+    borderTopWidth: 15,
+    borderBottomWidth: 15,
+    borderLeftWidth: 26,
+    borderTopColor: 'transparent',
+    borderBottomColor: 'transparent',
+    borderLeftColor: '#fff',
   },
   infoLabel: {
     color: '#8c8c8c',
@@ -191,10 +183,14 @@ const styles = StyleSheet.create({
     letterSpacing: 1.5,
     marginBottom: 4,
   },
-  infoValue: {
-    color: '#f2f2f2',
-    fontSize: 14,
-    fontWeight: '600',
+  history: {
+    width: '100%',
+    marginBottom: 16,
+  },
+  historyItem: {
+    color: '#b3b3b3',
+    fontSize: 12,
+    marginTop: 4,
   },
   errorText: {
     color: '#ff8ea3',

@@ -1,9 +1,9 @@
 import { renderHook, waitFor } from '@testing-library/react-native';
-import { Audio } from 'expo-av';
+import { setAudioModeAsync } from 'expo-audio';
 
 import { useAudioMode } from '../useAudioMode';
 
-const mockedSetAudioModeAsync = Audio.setAudioModeAsync as jest.Mock;
+const mockedSetAudioModeAsync = setAudioModeAsync as jest.Mock;
 
 describe('useAudioMode', () => {
   beforeEach(() => {
@@ -20,8 +20,8 @@ describe('useAudioMode', () => {
 
     expect(mockedSetAudioModeAsync).toHaveBeenCalledWith(
       expect.objectContaining({
-        staysActiveInBackground: true,
-        playsInSilentModeIOS: true,
+        shouldPlayInBackground: true,
+        playsInSilentMode: true,
       })
     );
   });

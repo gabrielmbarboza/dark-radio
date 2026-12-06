@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { GothicBackground } from '../../components/GothicBackground';
@@ -9,27 +8,16 @@ export default function AboutScreen() {
       <View style={styles.container}>
         <View style={styles.card}>
           <Text style={styles.eyebrow}>Heavy rock • live stream</Text>
-          <Text style={styles.title}>Blackened Pulse</Text>
+          <Text style={styles.title}>Dark Radio</Text>
           <Text style={styles.paragraph}>
-            A cathedral of distortion for midnight souls. Blackened Pulse transmite heavy rock
-            sem parar, todos os dias, para quem busca peso, atmosfera e devoção sonora a
-            qualquer hora da noite.
+            A cathedral of distortion for midnight souls. Dark Radio broadcasts heavy rock
+            nonstop, every day, for those who crave weight, atmosphere and sonic devotion at
+            any hour of the night.
           </Text>
           <Text style={styles.paragraph}>
-            Transmissão ao vivo, 24 horas por dia, 7 dias por semana — sem playlists engessadas,
-            só a pulsação constante de riffs pesados.
+            Live broadcast, 24 hours a day, 7 days a week, no rigid playlists, just the
+            constant pulse of heavy riffs.
           </Text>
-
-          <View style={styles.infoGrid}>
-            <View style={styles.infoBox}>
-              <Text style={styles.infoLabel}>Genre</Text>
-              <Text style={styles.infoValue}>Heavy Rock</Text>
-            </View>
-            <View style={styles.infoBox}>
-              <Text style={styles.infoLabel}>Stream</Text>
-              <Text style={styles.infoValue}>24/7</Text>
-            </View>
-          </View>
         </View>
       </View>
     </GothicBackground>

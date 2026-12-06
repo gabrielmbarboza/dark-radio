@@ -1,14 +1,17 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { Audio } from 'expo-av';
-import React from 'react';
+import { createAudioPlayer } from 'expo-audio';
 
 import PlayerScreen from '../index';
 
-const mockedCreateAsync = Audio.Sound.createAsync as jest.Mock;
+jest.mock('../../../hooks/useNowPlaying', () => ({
+  useNowPlaying: () => ({ track: 'DARKTHRONE - Valkyrie', history: ['SODOM - Indoctrination'], cover: 'https://img/400x400bb.jpg' }),
+}));
+
+const mockedCreatePlayer = createAudioPlayer as jest.Mock;
 
 describe('PlayerScreen', () => {
   beforeEach(() => {
-    mockedCreateAsync.mockReset();
+    mockedCreatePlayer.mockReset();
     jest.useFakeTimers();
   });
 
@@ -19,21 +22,27 @@ describe('PlayerScreen', () => {
   it('shows the radio title and standby status before playing', async () => {
     await render(<PlayerScreen />);
 
-    expect(screen.getByText('Blackened Pulse')).toBeTruthy();
+    expect(screen.getByText('Dark Radio')).toBeTruthy();
     expect(screen.getByText('On standby')).toBeTruthy();
-    expect(screen.getByText('▶')).toBeTruthy();
+    expect(screen.getByLabelText('Play')).toBeTruthy();
+  });
+
+  it('shows the current track and the recent tracks', async () => {
+    await render(<PlayerScreen />);
+
+    expect(screen.getByText('DARKTHRONE - Valkyrie')).toBeTruthy();
+    expect(screen.getByText('SODOM - Indoctrination')).toBeTruthy();
+    expect(screen.getByLabelText('Album cover').props.source).toEqual({ uri: 'https://img/400x400bb.jpg' });
   });
 
   it('switches to the live status and pause icon after pressing play', async () => {
-    mockedCreateAsync.mockResolvedValue({
-      sound: { playAsync: jest.fn(), pauseAsync: jest.fn(), unloadAsync: jest.fn() },
-    });
+    mockedCreatePlayer.mockReturnValue({ play: jest.fn(), pause: jest.fn(), remove: jest.fn() });
 
     await render(<PlayerScreen />);
 
-    await fireEvent.press(screen.getByText('▶'));
+    await fireEvent.press(screen.getByLabelText('Play'));
 
     expect(await screen.findByText('Live now')).toBeTruthy();
-    expect(screen.getByText('❚❚')).toBeTruthy();
+    expect(screen.getByLabelText('Pause')).toBeTruthy();
   });
 });

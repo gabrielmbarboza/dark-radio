@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react-native';
-import React from 'react';
+
 import { processColor, Text } from 'react-native';
 
 import { GothicBackground } from '../GothicBackground';
