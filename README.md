@@ -21,7 +21,6 @@ Expo 57 · Expo Router · React Native 0.86 · React 19 · TypeScript · i18next
 
 All from the official Dark Radio site ([darkradio.com.br](https://www.darkradio.com.br/)):
 
-- Stream: `servidor32-3.brlogic.com:8130/live`
 - Now playing: the station's status API (polled every 15 s)
 - Schedule: parsed from the HTML of `/programacao/<day>/`. If the site markup changes, update `parseSchedule` in `lib/darkradio.ts`
 - Album covers: iTunes Search API (only the track title is sent). Some tracks may have no cover or a wrong one
