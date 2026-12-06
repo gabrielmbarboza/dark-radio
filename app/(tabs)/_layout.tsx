@@ -1,8 +1,11 @@
+import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function TabsLayout() {
   const { bottom } = useSafeAreaInsets();
+  const { t } = useTranslation();
 
   return (
     <Tabs
@@ -18,9 +21,27 @@ export default function TabsLayout() {
         tabBarInactiveTintColor: '#8c8c8c',
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Player' }} />
-      <Tabs.Screen name="schedule" options={{ title: 'Schedule' }} />
-      <Tabs.Screen name="about" options={{ title: 'About the radio' }} />
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: t('tabPlayer'),
+          tabBarIcon: ({ color, size }) => <Ionicons name="play-circle" size={size} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="schedule"
+        options={{
+          title: t('tabSchedule'),
+          tabBarIcon: ({ color, size }) => <Ionicons name="calendar" size={size} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="about"
+        options={{
+          title: t('tabAbout'),
+          tabBarIcon: ({ color, size }) => <Ionicons name="information-circle" size={size} color={color} />,
+        }}
+      />
     </Tabs>
   );
 }

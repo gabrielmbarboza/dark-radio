@@ -1,0 +1,26 @@
+export default {
+  tabPlayer: 'Player',
+  tabSchedule: 'Schedule',
+  tabAbout: 'About the radio',
+  eyebrow: 'Heavy rock • live stream',
+  tagline: 'A cathedral of distortion for midnight souls.',
+  connecting: 'Connecting...',
+  liveNow: 'Live now',
+  standby: 'On standby',
+  play: 'Play',
+  pause: 'Pause',
+  albumCover: 'Album cover',
+  logo: 'Dark Radio logo',
+  recentlyPlayed: 'Recently played',
+  errorPause: 'Could not pause the radio.',
+  errorConnect: 'Could not connect to the radio.',
+  scheduleTitle: "Today's schedule",
+  scheduleError: 'Could not load the schedule.',
+  now: 'Now',
+  aboutP1:
+    'A cathedral of distortion for midnight souls. Dark Radio broadcasts heavy rock nonstop, every day, for those who crave weight, atmosphere and sonic devotion at any hour of the night.',
+  aboutP2:
+    'Live broadcast, 24 hours a day, 7 days a week, no rigid playlists, just the constant pulse of heavy riffs.',
+  language: 'Language',
+  system: 'System',
+};

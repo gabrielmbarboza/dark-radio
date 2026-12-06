@@ -1,0 +1,26 @@
+export default {
+  tabPlayer: 'Reproductor',
+  tabSchedule: 'Programación',
+  tabAbout: 'Sobre la radio',
+  eyebrow: 'Heavy rock • en vivo',
+  tagline: 'Una catedral de distorsión para almas de medianoche.',
+  connecting: 'Conectando...',
+  liveNow: 'En vivo',
+  standby: 'En espera',
+  play: 'Reproducir',
+  pause: 'Pausar',
+  albumCover: 'Portada del álbum',
+  logo: 'Logo de Dark Radio',
+  recentlyPlayed: 'Reproducidas recientemente',
+  errorPause: 'No se pudo pausar la radio.',
+  errorConnect: 'No se pudo conectar con la radio.',
+  scheduleTitle: 'Programación de hoy',
+  scheduleError: 'No se pudo cargar la programación.',
+  now: 'Ahora',
+  aboutP1:
+    'Una catedral de distorsión para almas de medianoche. Dark Radio transmite heavy rock sin parar, todos los días, para quienes buscan peso, atmósfera y devoción sonora a cualquier hora de la noche.',
+  aboutP2:
+    'Transmisión en vivo, 24 horas al día, 7 días a la semana, sin listas rígidas, solo el pulso constante de riffs pesados.',
+  language: 'Idioma',
+  system: 'Sistema',
+};

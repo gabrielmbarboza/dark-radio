@@ -51,7 +51,7 @@ describe('useRadioStream', () => {
 
     expect(result.current.playing).toBe(false);
     expect(result.current.loading).toBe(false);
-    expect(result.current.error).toBe('Não foi possível conectar à rádio.');
+    expect(result.current.error).toBe('Could not connect to the radio.');
   });
 
   it('pauses on the second toggle without recreating the sound', async () => {

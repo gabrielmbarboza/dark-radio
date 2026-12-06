@@ -33,4 +33,11 @@ describe('TabsLayout', () => {
     expect(style.paddingBottom).toBe(34);
     expect(style.height).toBe(56 + 34);
   });
+
+  it('gives every tab an icon', async () => {
+    await render(<TabsLayout />);
+    ['index', 'schedule', 'about'].forEach((name) =>
+      expect(typeof mockScreens[name].tabBarIcon).toBe('function')
+    );
+  });
 });

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { GothicBackground } from '../../components/GothicBackground';
@@ -7,6 +8,7 @@ import { fetchSchedule, brtNow, isOnAir, ScheduleItem } from '../../lib/darkradi
 export default function ScheduleScreen() {
   const [items, setItems] = useState<ScheduleItem[]>([]);
   const [error, setError] = useState(false);
+  const { t } = useTranslation();
 
   useEffect(() => {
     fetchSchedule(brtNow().getUTCDay())
@@ -17,8 +19,8 @@ export default function ScheduleScreen() {
   return (
     <GothicBackground>
       <ScrollView contentContainerStyle={styles.container}>
-        <Text style={styles.title}>Today's schedule</Text>
-        {error ? <Text style={styles.error}>Could not load the schedule.</Text> : null}
+        <Text style={styles.title}>{t('scheduleTitle')}</Text>
+        {error ? <Text style={styles.error}>{t('scheduleError')}</Text> : null}
         {items.map((i, idx) => (
           <View
             key={`${idx}-${i.time}`}
@@ -34,7 +36,7 @@ export default function ScheduleScreen() {
             <View style={styles.info}>
               <View style={styles.timeRow}>
                 <Text style={styles.time}>{i.time}</Text>
-                {isOnAir(i.time) ? <Text style={styles.nowBadge}>Now</Text> : null}
+                {isOnAir(i.time) ? <Text style={styles.nowBadge}>{t('now')}</Text> : null}
               </View>
               <Text style={styles.program}>{i.program}</Text>
               <Text style={styles.broadcaster}>{i.broadcaster}</Text>

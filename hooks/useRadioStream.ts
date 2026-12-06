@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { AudioPlayer, createAudioPlayer } from 'expo-audio';
 
+import i18n from '../lib/i18n';
+
 const STREAM_URL = 'https://servidor32-3.brlogic.com:8130/live?source=website';
 
 export function useRadioStream() {
@@ -21,7 +23,7 @@ export function useRadioStream() {
         playerRef.current?.pause();
         setPlaying(false);
       } catch (err) {
-        setError('Não foi possível pausar a rádio.');
+        setError(i18n.t('errorPause'));
       }
       return;
     }
@@ -37,7 +39,7 @@ export function useRadioStream() {
 
       setPlaying(true);
     } catch (err) {
-      setError('Não foi possível conectar à rádio.');
+      setError(i18n.t('errorConnect'));
     } finally {
       setLoading(false);
     }

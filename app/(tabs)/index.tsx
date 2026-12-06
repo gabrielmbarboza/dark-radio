@@ -1,4 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
+import { useTranslation } from 'react-i18next';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { GothicBackground } from '../../components/GothicBackground';
@@ -9,6 +10,7 @@ import { useRadioStream } from '../../hooks/useRadioStream';
 export default function PlayerScreen() {
   const { playing, loading, error, togglePlayback } = useRadioStream();
   const { track, history, cover } = useNowPlaying();
+  const { t } = useTranslation();
 
   return (
     <GothicBackground>
@@ -18,25 +20,25 @@ export default function PlayerScreen() {
           <View style={styles.card}>
             <Image
               source={cover ? { uri: cover } : require('../../assets/logo.jpg')}
-              accessibilityLabel={cover ? 'Album cover' : 'Dark Radio logo'}
+              accessibilityLabel={cover ? t('albumCover') : t('logo')}
               style={styles.logo}
               resizeMode="contain"
             />
-            <Text style={styles.eyebrow}>Heavy rock • live stream</Text>
+            <Text style={styles.eyebrow}>{t('eyebrow')}</Text>
             <Text style={styles.title}>Dark Radio</Text>
-            <Text style={styles.subtitle}>{track ?? 'A cathedral of distortion for midnight souls.'}</Text>
+            <Text style={styles.subtitle}>{track ?? t('tagline')}</Text>
 
             <View style={styles.statusPill}>
               <View style={[styles.statusDot, playing && styles.liveDot]} />
               <Text style={styles.statusTextPill}>
-                {loading ? 'Connecting...' : playing ? 'Live now' : 'On standby'}
+                {loading ? t('connecting') : playing ? t('liveNow') : t('standby')}
               </Text>
             </View>
 
             <Pressable
               onPress={togglePlayback}
               accessibilityRole="button"
-              accessibilityLabel={playing ? 'Pause' : 'Play'}
+              accessibilityLabel={playing ? t('pause') : t('play')}
               style={[styles.playButton, playing && styles.playButtonActive]}
             >
               {playing ? (
@@ -57,10 +59,10 @@ export default function PlayerScreen() {
 
             {history.length > 0 ? (
               <View style={styles.history}>
-                <Text style={styles.infoLabel}>Recently played</Text>
-                {history.map((t, i) => (
-                  <Text key={`${i}-${t}`} style={styles.historyItem} numberOfLines={1}>
-                    {t}
+                <Text style={styles.infoLabel}>{t('recentlyPlayed')}</Text>
+                {history.map((item, i) => (
+                  <Text key={`${i}-${item}`} style={styles.historyItem} numberOfLines={1}>
+                    {item}
                   </Text>
                 ))}
               </View>
